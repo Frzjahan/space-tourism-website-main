@@ -1,0 +1,279 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+button, a{
+    font-family: "Barlow", serif;
+}
+
+h1 , span{
+    font-family: "Bellefair", serif;
+}
+
+body{
+    background-image: url('../images/destination/background-destination-desktop.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: zoom 1.5s ease-in-out forwards;
+    overflow-x: hidden;
+}
+
+body::before{
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+@keyframes zoom{
+    from{ 
+        background-size: 140%;
+    }
+    to{
+        background-size: 130%;
+    }
+}
+
+main{
+    font-family: "Barlow", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 180px;
+}
+
+main ul{
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+
+main li{
+    transform: scaleX(0.7);
+}
+
+main a{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: white;
+}
+
+.planets-photos{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+.planets-photos img{
+    width: 110%;
+    animation: rotate 150s ease-in-out infinite;
+}
+
+@keyframes rotate{
+    0%{
+        transform: rotateX(0);
+    }
+    50%{
+        transform: rotate(180deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.pick-destination{
+    display: flex;
+    gap: 20px;
+    color: white;
+}
+
+.pick-destination h2{
+    transform: scaleX(0.8);
+    transform-origin: left center;
+    font-weight: 500;
+    letter-spacing: 5px;
+    font-size: 24px;
+}
+
+.pick-destination span{
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: rgb(158, 158, 158);
+}
+
+.planets-menu-with-details{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+.planets-menu-with-details a::after{
+    content: '';
+    display: none;
+    position: absolute;
+    bottom: -15px;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+}
+
+.planets-menu-with-details a::before{
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    transform: translateX(-50%);
+    background-color: rgb(161, 161, 161);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    margin: auto;
+}
+
+.planets-menu-with-details a:hover::before{
+    opacity: 1;
+}
+
+.planets-menu-with-details a.active-planets::after{
+    display: block;
+}
+
+.planets-details h1{
+    font-size: 100px;
+    font-weight: 500;
+    color: white;
+    margin: 20px 0;
+}
+
+.planets-details p{
+    color: rgb(192, 192, 192);
+    font-size: 18px;
+    line-height: 2rem;
+}
+
+.planets-details hr{
+    margin: 40px 0;
+    margin-bottom: 20px;
+    height: 0.1rem;
+    color: rgb(189, 189, 189);
+    width: 105%;
+}
+
+.distance-and-travel-time{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 100px;
+}
+
+.distance, .travel-time{
+    display: flex;
+    flex-direction: column;
+    color: white;
+    row-gap: 10px;
+}
+
+.distance span, .travel-time span{
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.distance-txt, .travel-time-txt{
+    font-family: "Barlow", serif;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 3px !important;
+    color: rgb(192, 192, 192);
+    transform: scaleX(0.7);
+    transform-origin: left center;
+}
+
+@media (max-width:1100px){
+    main{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        row-gap: 70px;
+    }
+    body{
+        background-image: url('../images/destination/background-destination-tablet.jpg');
+    }
+    .planets-photos img{
+        width: 70%;
+    }
+    .planets-menu-with-details{
+        margin-bottom: 50px;
+    }
+    .planets-menu-with-details, .planets-photos{
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .pick-destination span, .pick-destination h2{
+        font-size: 20px;
+        transform-origin: center;
+    }
+    .pick-destination{
+        margin-bottom: 20px;
+        gap: 0;
+    }
+    .planets-details{
+        row-gap: 40px;
+    }
+    .planets-details h1{
+        font-size: 85px;
+    }
+    .planets-details p{
+        font-size: 15px;
+        width: 480px;
+    }
+    .planets-details br{
+        display: none;
+    }
+    .distance, .travel-time, .distance-and-travel-time{
+        justify-content: center;
+        align-items: center;
+    }
+    .distance-txt, .travel-time-txt{
+        transform-origin: center center;
+    }
+}
+
+@media (max-width:750px){
+    body{
+        background-image: url('../images/destination/background-destination-mobile.jpg');
+    }
+    .planets-photos img{
+        width: 35%;
+    }
+    .pick-destination span, .pick-destination h2{
+        font-size: 15px;
+    }
+    .planets-details h1{
+        font-size: 55px;
+    }
+    .planets-details p{
+        font-size: 15px;
+        width: 100%;
+        padding: 0 25px;
+    }
+    .planets-details hr{
+        width: 95%;
+        margin: auto;
+        margin-top: 20px;
+    }
+    .distance-and-travel-time{
+        flex-direction: column;
+        row-gap: 30px;
+    }
+    .distance-txt, .travel-time-txt{
+        transform-origin: center center;
+    }
+}

@@ -1,0 +1,239 @@
+.overlay{
+    font-family: 'Barlow', serif;
+    display: flex;
+    justify-content: center;
+    background-color: black;
+    background: rgba(0, 0, 0, 0.5);
+    inset: 0;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.overlay.active{
+    opacity: 1;
+    pointer-events: all;
+    visibility: visible;
+}
+
+.overlay.leave{
+    opacity: 0;
+}
+
+.modal{
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 250px;
+    background-color: rgba(255, 242, 242, 0.075);
+    backdrop-filter: blur(50px);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.5s ease-out, opacity 0.2s ease;
+}
+
+.modal.active{
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.modal.leave{
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.modal button{
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0);
+    border: none;
+    margin: 40px;
+    cursor: pointer;
+}
+
+.modal ul{
+    display: flex;
+    flex-direction: column;
+    row-gap: 30px;
+    list-style: none;
+    padding: 20px;
+    margin-top: 100px;
+}
+
+.modal a{
+    display: flex;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    transform: scaleX(0.8);
+    position: relative;
+}
+
+.modal a::before{
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -58px;
+    width: 0;
+    height: 4px;
+    transform: translateY(-50%);
+    transform: rotate(90deg);
+    background-color: rgb(161, 161, 161);
+    transition: width 0.2s ease;
+    margin: auto;
+}
+
+.modal a:hover::before{
+    width: 10%;
+}
+
+.modal a::after{
+    content: '';
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: -58px;
+    width: 10%;
+    height: 4px;
+    transform: rotate(90deg);
+    background-color: white;
+}
+
+.modal a.active::after{
+    display: block;
+}
+
+header{
+    font-family: 'Barlow', serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    padding-right: 0;
+}
+
+header button{
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+header div{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+header nav{
+    width: 800px;
+    backdrop-filter: blur(50px);
+}
+
+header ul{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    list-style: none;
+    background-color: rgba(255, 242, 242, 0.075);
+    padding: 40px;
+}
+
+header a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transform: scaleX(0.8);
+    letter-spacing: 3px;
+    position: relative;
+}
+
+header a::after{
+    content: '';
+    display: none;
+    position: absolute;
+    bottom: -40px;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+}
+
+header a::before{
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    transform: translateX(-50%);
+    background-color: rgb(161, 161, 161);
+    transition: width 0.2s ease;
+    margin: auto;
+}
+
+header a:hover::before{
+    width: 100%;
+}
+
+header a.active::after{
+    display: block;
+}
+
+hr{
+    width: 420px;
+    color: rgb(94, 94, 94);
+}
+
+.hamburger-menu{
+    display: none;
+}
+
+@media (max-width:1200px){
+    hr{
+        width: 320px;
+    }
+}
+
+@media (max-width:1100px){
+    hr{
+        width: 220px;
+    }
+}
+
+@media (max-width:1000px){
+    header hr{
+        display: none;
+    }
+}
+
+@media (max-width:800px){
+    header nav{
+        width: 700px;
+    }
+}
+
+@media (max-width:750px){
+    header div{
+        display: none;
+    }
+    .hamburger-menu{
+        display: block;
+    }
+    header{
+        padding: 22px;
+    }
+}

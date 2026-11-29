@@ -1,0 +1,196 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h3, h1{
+    font-family: "Bellefair", serif;
+}
+
+h2, p, span{
+    font-family: "Barlow", serif;
+}
+
+body{
+    background-image: url('../images/crew/background-crew-desktop.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: zoom 1.5s ease-in-out forwards;
+    overflow-x: hidden;
+}
+
+@keyframes zoom{
+    from{ 
+        background-size: 120%;
+    }
+    to{
+        background-size: 110%;
+    }
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.pick-destination{
+    display: flex;
+    gap: 10px;
+    color: white;
+}
+
+.pick-destination h2{
+    transform: scaleX(0.8);
+    transform-origin: left center;
+    font-weight: 500;
+    letter-spacing: 5px;
+    font-size: 30px;
+}
+
+.pick-destination span{
+    transform: scaleX(0.8);
+    transform-origin: left center;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: rgb(158, 158, 158);
+}
+
+.crew-imgs{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.crew-imgs hr{
+    margin: auto;
+    width: 70%;
+    height: 3px;
+    background-color: white;
+    border: none;
+}
+
+.crew-imgs img{
+    width: 50%;
+}
+
+.jobs-names-infos{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+.jobs-names-infos h3{
+    font-size: 34px;
+    font-weight: 500;
+    margin-top: 25px;
+    color: gray;
+}
+ 
+.jobs-names-infos h1{
+    font-size: 55px;
+    font-weight: 500;
+    color: white;
+}
+
+.jobs-names-infos p{
+    color: rgb(192, 192, 192);
+    font-size: 18px;
+    line-height: 2rem;
+}
+
+.dots{
+    display: flex;
+    gap: 40px;
+}
+
+.dots a{
+    background-color: rgb(85, 85, 85);
+    width: 15px;
+    height: 15px;
+    border: none;
+    border-radius: 15px;
+    margin-top: 40px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dots a:hover{
+    background-color: rgb(155, 155, 155);
+}
+
+.dots a.active{
+    background-color: white;
+}
+
+@media (max-width:1100px){
+    body{
+        background-image: url('../images/crew/background-crew-tablet.jpg');
+    }
+    main{
+        flex-direction: column;
+        text-align: center;
+    }
+    .pick-destination{
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 30px;
+    }
+    .pick-destination h2, .pick-destination span{
+        transform-origin: center;
+        font-size: 20px;
+    }
+    .crew-imgs img{
+        width: 70%;
+    }
+    .crew-imgs hr{
+        display: none;
+    }
+    .jobs-names-infos h3{
+        font-size: 25px;
+    }
+    .jobs-names-infos h1{
+        font-size: 40px;
+    }
+    .jobs-names-infos p{
+        font-size: 16px;
+    }
+    .dots{
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+    .dots a{
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width:750px){
+    body{
+        background-image: url('../images/crew/background-crew-mobile.jpg');
+    }
+    .pick-destination h2, .pick-destination span{
+        font-size: 15px;
+    }
+    .crew-imgs img{
+        width: 50%;
+    }
+    .jobs-names-infos h3{
+        font-size: 20px;
+    }
+    .jobs-names-infos h1{
+        font-size: 28px;
+    }
+    .jobs-names-infos p{
+        font-size: 15px;
+    }
+    .jobs-names-infos br{
+        display: none;
+    }
+}

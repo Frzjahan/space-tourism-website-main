@@ -1,0 +1,219 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h3, h1{
+    font-family: "Bellefair", serif;
+}
+
+h2, p, span{
+    font-family: "Barlow", serif;
+}
+
+body{
+    background-image: url('../images/technology/background-technology-desktop.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: zoom 1.5s ease-in-out forwards;
+    overflow-x: hidden;
+}
+
+@keyframes zoom{
+    from{ 
+        background-size: 120%;
+    }
+    to{
+        background-size: 110%;
+    }
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+}
+
+.space-launch{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    margin-left: 100px;
+}
+
+.space-launch h2{
+    transform: scaleX(0.8);
+    transform-origin: left center;
+    font-weight: 500;
+    letter-spacing: 5px;
+    font-size: 25px;
+}
+
+.space-launch span{
+    transform: scaleX(0.8);
+    transform-origin: left center;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: rgb(158, 158, 158);
+}
+
+.techonology-menu-and-details{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.techonology-menu-and-details ul{
+    display: flex;
+    flex-direction: column;
+    row-gap: 40px;
+    list-style: none;
+}
+
+.techonology-menu-and-details li{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid gray;
+    border-radius: 120px;
+    font-size: clamp(18px, 3vw, 40px);
+    font-weight: 400;
+    width: clamp(45px, 6vw, 80px);
+    height: clamp(45px, 6vw, 80px);
+    padding: 0;
+    transition: border 0.4s ease;
+    cursor: pointer;
+}
+
+.techonology-menu-and-details li:hover{
+    border: 1px solid white;
+}
+
+.techonology-menu-and-details li.active{
+    background-color: white;
+    border: none;
+    width: clamp(45px, 6vw, 80px);
+    height: clamp(45px, 6vw, 80px);
+}
+
+.techonology-menu-and-details a{
+    text-decoration: none;
+    color: white;
+}
+
+.techonology-menu-and-details a.active{
+    color: #0b0e16;
+}
+
+.details{
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+    order: 2;
+}
+
+.technology-imgs{
+    order: 3;
+}
+
+.techonology-menu-and-details nav{
+    order: 1;
+}
+
+.details h3{
+    font-size: 34px;
+    font-weight: 500;
+    margin-top: 25px;
+    color: gray;
+}
+
+.details h1{
+    font-size: 55px;
+    font-weight: 500;
+    color: white;
+}
+
+.details p{
+    color: rgb(192, 192, 192);
+    font-size: 18px;
+    line-height: 2rem;
+}
+
+.technology-imgs img{
+    width: 100%;
+    border-radius: 15px;
+}
+
+@media (max-width:1100px){
+    body{
+        background-image: url('../images/technology/background-technology-tablet.jpg');
+    }
+    .techonology-menu-and-details{
+        flex-direction: column;
+    }
+    .details{
+        order: 3;
+    }
+    .technology-imgs{
+        order: 1;
+    }
+    .technology-imgs source{
+        width: 100%;
+    }
+    .techonology-menu-and-details nav{
+        order: 2;
+    }
+    .space-launch{
+        margin-left: 0;
+        margin-bottom: 40px;
+        justify-content: center;
+    }
+    .space-launch h2, .space-launch span{
+        font-size: 20px;
+    }
+    .techonology-menu-and-details ul{
+        flex-direction: row;
+        gap: 20px;
+    }
+    .details{
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .details h3{
+        font-size: 25px;
+    }
+    .details h1{
+        font-size: 45px;
+    }
+    .details p{
+        font-size: 16px;
+        width: 520px;
+    }
+    .details br{
+        display: none;
+    }
+}
+
+@media (max-width:750px){
+    .space-launch h2, .space-launch span{
+        font-size: 15px;
+    }
+    .details{
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .details h3{
+        font-size: 20px;
+    }
+    .details h1{
+        font-size: 25px;
+    }
+    .details p{
+        font-size: 15px;
+        width: 650px;
+    }
+}
