@@ -199,6 +199,9 @@ main{
 }
 
 @media (max-width:750px){
+    body{
+        background-image: url('../images/technology/background-technology-mobile.jpg');
+    }
     .space-launch h2, .space-launch span{
         font-size: 15px;
     }
